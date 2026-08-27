@@ -1,0 +1,17 @@
+
+services:
+  backend:
+    build: ./backend
+    container_name: dashboard-backend
+    restart: unless-stopped
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    container_name: dashboard-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
